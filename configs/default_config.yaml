@@ -1,0 +1,76 @@
+# Default Configuration for Multimodal Sensor Fusion Framework
+
+# Framework Configuration
+framework:
+  fusion_strategy: "transformer"  # Options: kalman, deep_learning, transformer
+  confidence_threshold: 0.5
+  device: "cpu"  # Options: cpu, cuda
+
+# Signal Quality Assessment Configuration
+sqa:
+  window_size: 1.0  # seconds
+  snr_thresholds:
+    Q1: 18.0  # High quality
+    Q2: 10.0  # Medium quality
+    Q3: 5.0   # Low quality
+  artifact_threshold: 0.1
+  scaling_parameter: 0.5
+
+# Transformer Configuration
+transformer:
+  input_dim: 64
+  hidden_dim: 128
+  num_heads: 8
+  num_layers: 6
+  max_seq_length: 1000
+
+# Experimental Configuration
+experiments:
+  data_path: "data/"
+  results_path: "results/"
+  experiment_type: "all"  # Options: eeg_ecg_fusion, performance_comparison, all
+  
+  # EEG-ECG Fusion Experiment
+  eeg_ecg_fusion:
+    noise_levels: [inf, 20.0, 10.0, 5.0]  # dB
+    num_samples: 500
+    cross_validation_folds: 5
+    
+  # Performance Comparison
+  performance_comparison:
+    methods: ["simple_concatenation", "kalman_filter", "deep_learning", "transformer"]
+    metrics: ["accuracy", "latency", "snr_robustness", "memory"]
+    num_iterations: 10
+
+# Dataset Configuration
+datasets:
+  physionet_ecg:
+    path: "data/physionet_ecg/"
+    sampling_rate: 250
+    num_recordings: 1000
+    
+  eeg_motor_imagery:
+    path: "data/eeg_motor_imagery/"
+    sampling_rate: 160
+    num_trials: 1440
+    num_subjects: 9
+    
+  emg_gesture_recognition:
+    path: "data/emg_gesture_recognition/"
+    sampling_rate: 1000
+    num_recordings: 1200
+    num_gestures: 6
+
+# Logging Configuration
+logging:
+  level: "INFO"  # Options: DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/framework.log"
+
+# Output Configuration
+output:
+  save_fused_signals: true
+  save_quality_metrics: true
+  save_attention_weights: true
+  save_fusion_statistics: true
+  output_format: "numpy"  # Options: numpy, hdf5, json
